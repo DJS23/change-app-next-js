@@ -42,7 +42,8 @@ export default async function handler(req, res) {
 - Return the single most similar victorious petition.
 - Prefer matches from the same country/region when content similarity is close.
 - If nothing is clearly relevant, return an empty result with reason. 
-Output STRICT JSON with keys: {"id","title","url","similarity","match_reason","excerpt"} where "excerpts" is an array of a single supporting quote.`;
+
+Output STRICT JSON with keys: {"title","url","similarity","match_reason","excerpt"} where "excerpt" is an array of a single supporting quote.`;
 
   try {
     const response = await openai.responses.create({
@@ -54,7 +55,7 @@ Output STRICT JSON with keys: {"id","title","url","similarity","match_reason","e
         {
           type: "file_search",
           vector_store_ids: [vectorStoreId],
-          max_num_results: 5,
+          max_num_results: 3,
           // Optionally, add metadata filters here once you've added attributes
           // filters: { document: { country: "US" } }
         },
