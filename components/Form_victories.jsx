@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
 
 export default function PetitionFetcher({ onSubmit }) {
-    const [petitionUrl, setPetitionUrl] = useState('');
+    const [userInput, setUserInput] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [loading, setLoading] = useState(false);
     const [location, setLocation] = useState('');
 
-    
+
     useEffect(() => {
       async function fetchLocation() {
         const res = await fetch('/api/get_location')
         const { location } = await res.json()
-        setLocation(location)  // e.g. “San Francisco, California, United States”
+        setLocation(location)  // e.g. "San Francisco, California, United States"
       }
       fetchLocation()
     }, [])
-    
+
 
     async function handleSubmit(e) {
     e.preventDefault();
@@ -23,44 +23,25 @@ export default function PetitionFetcher({ onSubmit }) {
     setErrorMessage('');
 
     try {
-        const response = await fetch('/api/get_petition_content', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ petitionUrl }),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-        setErrorMessage(data.error || 'Error fetching petition data.');
-        } else {
-        // Extract petition details
-        const petitionTitle = data.ask;
-        const petitionContent = data.description.replace(/<[^>]+>/g, '');
-        
-        
-
-        // Call the get_victories API with the petition data and location
         const victoriesResponse = await fetch('/api/get_victories', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ petitionTitle, petitionContent, location })
+          body: JSON.stringify({ userInput, location })
         });
- 
+
         const victories = await victoriesResponse.json();
 
-        
- 
-        // Pass the petition data along with the generated score to the parent
-        onSubmit({
-          petitionTitle,
-          petitionContent,
-          recs: victories.recs
-        });
+        if (!victoriesResponse.ok) {
+          setErrorMessage(victories.error || 'Error finding similar victories.');
+        } else {
+          onSubmit({
+            userInput,
+            recs: victories.recs
+          });
         }
     } catch (error) {
         console.error(error);
-        setErrorMessage('An error occurred while fetching petition data.');
+        setErrorMessage('An error occurred while searching for victories.');
     }
       finally {
         setLoading(false)
@@ -77,20 +58,17 @@ export default function PetitionFetcher({ onSubmit }) {
           <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
 
             <div className="sm:col-span-6">
-              <label htmlFor="url" className="block text-sm/6 font-medium text-gray-900">URL of your petition</label>
+              <label htmlFor="userInput" className="block text-sm/6 font-medium text-gray-900">What do you want to change?</label>
               <div className="mt-2">
-                
-                <div className="w-full flex items-center rounded-md bg-white pl-3 outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
-                <input
-                  type="text"
-                  name="url"
-                  id="url"
-                  className="block min-w-0 w-full py-2 pr-3 pl-1 text-sm/6 text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-base/6"
-                  placeholder="https://www.change.org/p/petition_slug"
-                  value={petitionUrl}
-                  onChange={(e) => setPetitionUrl(e.target.value)}
+                <textarea
+                  name="userInput"
+                  id="userInput"
+                  rows={3}
+                  className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 placeholder:text-gray-400 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                  placeholder="e.g. I want to stop deforestation in the Amazon rainforest"
+                  value={userInput}
+                  onChange={(e) => setUserInput(e.target.value)}
                 />
-                </div>
                 <p className="text-sm text-gray-500 mt-6 break-words">
                   {location
                     ? <>Detected location: <span className="font-medium">{location}</span></>

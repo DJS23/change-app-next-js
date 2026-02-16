@@ -22,15 +22,14 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Internal Server Error: Missing Vector Store ID" });
   }
 
-  const { petitionTitle, petitionContent, location } = req.body || {};
-  if (!petitionTitle || !petitionContent) {
-    return res.status(400).json({ error: "petitionTitle and petitionContent are required" });
+  const { userInput, location } = req.body || {};
+  if (!userInput) {
+    return res.status(400).json({ error: "userInput is required" });
   }
 
   // Build the RAG query
   const prompt = [
-    `Petition title: ${petitionTitle}`,
-    `Petition description: ${petitionContent}`,
+    `The user wants to change the following: ${userInput}`,
     location ? `User location: ${location}` : null,
   ]
     .filter(Boolean)

@@ -9,7 +9,7 @@ export default function Victories() {
   const [result, setResult] = useState(null)
 
   return (
-    <div className="bg-gray-100 w-full max-w-screen-md mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 rounded-2xl">
+    <div className="bg-gray-50 mx-40 p-10 rounded-2xl">
       <h1 className="text-2xl font-bold mb-4">Find similar victorious petitions</h1>
       <Form_victories onSubmit={setResult} />
       {result && (
