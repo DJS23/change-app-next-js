@@ -22,7 +22,7 @@ export default function Victories() {
         </h1>
         <p className="text-lg font-semibold mb-10"
           style={{ background: 'linear-gradient(90deg, #c084fc, #f97316)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          See what's already been won.
+          See what&apos;s already been won.
         </p>
 
         <Form_victories onSubmit={setResult} />
@@ -62,7 +62,7 @@ export default function Victories() {
             {rec.excerpt && (Array.isArray(rec.excerpt) ? rec.excerpt[0] : rec.excerpt) && (
               <blockquote className="border-l-4 pl-4 mb-5 italic text-sm text-gray-600"
                 style={{ borderColor: '#c084fc' }}>
-                "{Array.isArray(rec.excerpt) ? rec.excerpt[0] : rec.excerpt}"
+                &ldquo;{Array.isArray(rec.excerpt) ? rec.excerpt[0] : rec.excerpt}&rdquo;
               </blockquote>
             )}
 
