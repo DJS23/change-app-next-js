@@ -7,21 +7,32 @@ import Form_quality from '../../components/Form_quality';
 export default function PetitionQuality() {
 
   const [result, setResult] = useState(null)
-  const [petitionTitle, setPetitionTitle] = useState('');
-  const [petitionContent, setPetitionContent] = useState('');
 
   return (
-    <div className="bg-gray-50 mx-40 p-10 rounded-2xl">
-      <h1 className="text-2xl font-bold mb-4">Petition Quality Scoring</h1>
-      <Form_quality onSubmit={setResult} />
-      {result && (
-        <div className="mt-6 space-y-4">
-        <h2 className="text-lg font-semibold">Result</h2>
-        <pre className="bg-gray-200 p-3 rounded font-sans text-base whitespace-pre-wrap break-words">
-          <p>{result.score}</p>
-        </pre>
-    
+    <div className="min-h-[80vh] flex flex-col">
+      {/* Hero gradient card */}
+      <div className="rounded-3xl mx-2 mb-10 px-6 py-20 flex flex-col items-center text-center"
+        style={{
+          background: 'linear-gradient(135deg, #e8d5f5 0%, #f5e6ff 30%, #fde8d8 70%, #fad4c0 100%)'
+        }}>
+
+        <h1 className="text-5xl font-bold tracking-tight text-gray-900 mb-2 leading-tight">
+          Petition Quality Scoring
+        </h1>
+        <p className="text-lg font-semibold mb-10"
+          style={{ background: 'linear-gradient(90deg, #c084fc, #f97316)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          See how your petition stacks up.
+        </p>
+
+        <Form_quality onSubmit={setResult} />
       </div>
+
+      {/* Result */}
+      {result && (
+        <div className="mx-2 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">Score</h2>
+          <p className="font-sans text-base text-gray-800 whitespace-pre-wrap break-words">{result.score}</p>
+        </div>
       )}
     </div>
   );

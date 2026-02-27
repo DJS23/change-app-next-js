@@ -49,19 +49,13 @@ Output STRICT JSON with keys: {"title","url","similarity","match_reason","excerp
       model: "gpt-5-mini",
       input: prompt,
       instructions: system,
-      // Use OpenAI's built-in File Search tool attached to your vector store
       tools: [
         {
           type: "file_search",
           vector_store_ids: [vectorStoreId],
           max_num_results: 3,
-          // Optionally, add metadata filters here once you've added attributes
-          // filters: { document: { country: "US" } }
         },
       ],
-      // Keep responses lean
-      //max_output_tokens: 600,
-      //temperature: 0.1,
     });
 
     // The SDK exposes a helper with consolidated plain text
